@@ -30,4 +30,16 @@
 // console.log(process.argv[2]);
 
 require("dotenv").config();
-console.log(process.env.PORT);
+// console.log(process.env.PORT);
+const port = process.env.PORT || 3000;
+
+const server=http.createServer((req, res) => {
+  res.writeHead(200, { "Content-Type": "text/html" });
+  res.write("<h1>Hello, World!</h1>");
+  res.write("<p>This is a simple HTTP server.</p>");
+  res.end();
+});
+
+server.listen(port, () => {
+  console.log(`Server is running on port ${port}`);
+});
