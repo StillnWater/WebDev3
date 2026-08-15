@@ -31,3 +31,26 @@
 
 require("dotenv").config();
 console.log(process.env.PORT);
+
+
+const http = require("http");
+let games = require("./data/games");
+
+const server = http.createServer((req, res) => {
+  // res.setHeader("Content-Type", "application/json");
+
+  console.log(req, req.method, req.url);
+  if (req.method === "POST" && req.url === "/") {
+    const newId = games.length + 1;
+    const newItem = { id: newId, name: `Test ${newId}`, price: 1000 * newId };
+    games.push(newItem);
+    console.log("Updated games array:", games);
+    return res.end(JSON.stringify(newItem));
+  }
+});
+
+server.listen(3000, () => {
+  console.log("Server running on http://localhost:3000");
+});
+
+console.log("Initial games:", games);
